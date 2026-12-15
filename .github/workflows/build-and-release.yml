@@ -15,8 +15,8 @@ permissions:
   contents: write
 
 jobs:
-  build:
-    name: Build 3Tap
+  build-macos:
+    name: Build 3Tap (macOS)
     runs-on: macos-14
     steps:
       - name: Checkout Repository
@@ -28,19 +28,57 @@ jobs:
       - name: Compile 3Tap.app
         run: ./build.sh
 
-      - name: Package Application
-        run: |
-          zip -r 3Tap.zip 3Tap.app
+      - name: Package macOS Application
+        run: zip -r 3Tap.zip 3Tap.app
 
-      - name: Upload Build Artifact
+      - name: Upload macOS Build Artifact
         uses: actions/upload-artifact@v4
         with:
           name: 3Tap-macos
           path: 3Tap.zip
 
-      - name: Create GitHub Release
-        if: startsWith(github.ref, 'refs/tags/v')
+  build-linux:
+    name: Test and Package 3Tap (Linux)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Run Linux Unit Tests
+        run: python3 -m unittest discover -s linux/tests -v
+
+      - name: Package Linux Release
+        run: |
+          tar --exclude='__pycache__' --exclude='*.pyc' -czf 3Tap-linux.tar.gz -C . linux LICENSE
+
+      - name: Upload Linux Build Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: 3Tap-linux
+          path: 3Tap-linux.tar.gz
+
+  release:
+    name: Create GitHub Release
+    needs: [build-macos, build-linux]
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download macOS Artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: 3Tap-macos
+          path: dist
+
+      - name: Download Linux Artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: 3Tap-linux
+          path: dist
+
+      - name: Publish GitHub Release
         uses: softprops/action-gh-release@v2
         with:
-          files: 3Tap.zip
+          files: |
+            dist/3Tap.zip
+            dist/3Tap-linux.tar.gz
           generate_release_notes: true

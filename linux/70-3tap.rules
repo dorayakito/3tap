@@ -1,0 +1,4 @@
+# 3Tap: allow active local desktop user to read touchpad multitouch events
+ACTION=="add|change", SUBSYSTEM=="input", KERNEL=="event*", ENV{ID_INPUT_TOUCHPAD}=="1", TAG+="uaccess"
+# 3Tap: allow active local desktop user to emit Enter/Return via /dev/uinput
+ACTION=="add|change", SUBSYSTEM=="misc", KERNEL=="uinput", TAG+="uaccess"

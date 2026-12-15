@@ -1,6 +1,11 @@
 .build/
 .swiftpm/
 3Tap.app
+3Tap.zip
+3Tap-linux.tar.gz
 .DS_Store
 *.o
 *.dSYM
+__pycache__/
+*.py[cod]
+
