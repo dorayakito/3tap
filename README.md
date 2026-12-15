@@ -89,7 +89,7 @@ Para abrir o app:
 
 O projeto conta com uma esteira de automacao configurada em `.github/workflows/build-and-release.yml`:
 
-- **Validacao de Build e Testes**: Compila o app macOS (`macos-14`) e executa a suite de testes Linux (`ubuntu-latest`) a cada push ou pull request na branch `main`.
+- **Validacao de Build e Testes**: Compila o app macOS (`macos-latest`) e executa a suite de testes Linux (`ubuntu-latest`) a cada push ou pull request na branch `main`.
 - **Geracao de Artefatos**: Gera `3Tap.zip` (macOS) e `3Tap-linux.tar.gz` (Linux).
 - **Publicacao de Release**: Ao criar e enviar uma tag de versao (ex: `git tag v1.1.0 && git push origin v1.1.0`), a Action compila/empacota ambas as plataformas e publica uma nova Release no repositorio com os dois arquivos anexados.
 
